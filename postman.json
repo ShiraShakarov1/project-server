@@ -1,0 +1,515 @@
+{
+  "info": {
+    "_postman_id": "perfect-assignment-system-2026",
+    "name": "Assignment System - PERFECT (Auto Tokens)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "קובץ Postman מושלם עם שמירת tokens אוטומטית - שירה ולאה"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "teacher_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student1_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student2_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assignment_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔧 SETUP - Run These First",
+      "item": [
+        {
+          "name": "1. Register Teacher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"123456789\",\n  \"name\": \"שירה שקרוב\",\n  \"email\": \"shira@example.com\",\n  \"password\": \"teacher1234A\",\n  \"role\": \"Teacher\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "2. Register Student 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"111111111\",\n  \"name\": \"דני כהן\",\n  \"email\": \"danny@example.com\",\n  \"password\": \"student123A\",\n  \"role\": \"Student\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "3. Register Student 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"222222222\",\n  \"name\": \"לאה אברהמס\",\n  \"email\": \"leah@example.com\",\n  \"password\": \"student456B\",\n  \"role\": \"Student\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "4. Login Teacher (Auto Save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('teacher_token', response.token);",
+                  "    console.log('✅ Teacher token saved!');",
+                  "} else {",
+                  "    console.log('❌ Login failed');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"שירה שקרוב\",\n  \"email\": \"shira@example.com\",\n  \"password\": \"teacher1234A\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "5. Login Student 1 (Auto Save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('student1_token', response.token);",
+                  "    console.log('✅ Student 1 token saved!');",
+                  "} else {",
+                  "    console.log('❌ Login failed');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"דני כהן\",\n  \"email\": \"danny@example.com\",\n  \"password\": \"student123A\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "6. Login Student 2 (Auto Save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('student2_token', response.token);",
+                  "    console.log('✅ Student 2 token saved!');",
+                  "} else {",
+                  "    console.log('❌ Login failed');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"לאה אברהמס\",\n  \"email\": \"leah@example.com\",\n  \"password\": \"student456B\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👩‍🏫 TEACHER ACTIONS",
+      "item": [
+        {
+          "name": "Create Assignment (Auto Save ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('assignment_id', response._id);",
+                  "    console.log('✅ Assignment ID saved: ' + response._id);",
+                  "} else {",
+                  "    console.log('❌ Assignment creation failed');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacher_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"title\": \"תרגיל 1 - מבוא ל-Node.js\",\n    \"description\": \"יצירת שרת בסיסי עם Express\",\n    \"dueDate\": \"2026-01-15\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/teacher/assignments",
+              "host": ["{{base_url}}"],
+              "path": ["teacher", "assignments"]
+            }
+          }
+        },
+        {
+          "name": "Get All Submissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacher_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/teacher/submissions",
+              "host": ["{{base_url}}"],
+              "path": ["teacher", "submissions"]
+            }
+          }
+        },
+        {
+          "name": "Give Feedback (Uses Auto IDs)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacher_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"feedback\": \"עבודה מצוינת! המשיכי כך!\",\n  \"submission\": {\n    \"grade\": 95\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/teacher/submissions/111111111/assignmentsId?assignmentId={{assignment_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["teacher", "submissions", "111111111", "assignmentsId"],
+              "query": [
+                {
+                  "key": "assignmentId",
+                  "value": "{{assignment_id}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Student Averages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacher_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/teacher/stats/averages?studentId=111111111",
+              "host": ["{{base_url}}"],
+              "path": ["teacher", "stats", "averages"],
+              "query": [
+                {
+                  "key": "studentId",
+                  "value": "111111111"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👨‍🎓 STUDENT ACTIONS",
+      "item": [
+        {
+          "name": "Student 1 - Get Open Assignments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student1_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/assignments",
+              "host": ["{{base_url}}"],
+              "path": ["student", "assignments"]
+            }
+          }
+        },
+        {
+          "name": "Student 1 - Submit Assignment (Uses Auto ID)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student1_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignmentId\": \"{{assignment_id}}\",\n  \"githubLink\": \"https://github.com/danny-cohen/assignment1\",\n  \"partnerId\": \"222222222\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/student/submissions",
+              "host": ["{{base_url}}"],
+              "path": ["student", "submissions"]
+            }
+          }
+        },
+        {
+          "name": "Student 1 - Get My Submissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student1_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/submissions/me",
+              "host": ["{{base_url}}"],
+              "path": ["student", "submissions", "me"]
+            }
+          }
+        },
+        {
+          "name": "Student 2 - Get Open Assignments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student2_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/assignments",
+              "host": ["{{base_url}}"],
+              "path": ["student", "assignments"]
+            }
+          }
+        },
+        {
+          "name": "Student 2 - Submit Assignment (Uses Auto ID)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student2_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignmentId\": \"{{assignment_id}}\",\n  \"githubLink\": \"https://github.com/leah-abrahams/assignment1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/student/submissions",
+              "host": ["{{base_url}}"],
+              "path": ["student", "submissions"]
+            }
+          }
+        },
+        {
+          "name": "Student 2 - Get My Submissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student2_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/submissions/me",
+              "host": ["{{base_url}}"],
+              "path": ["student", "submissions", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🧪 ERROR TESTS",
+      "item": [
+        {
+          "name": "Register Weak Password (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"999999999\",\n  \"name\": \"טסט משתמש\",\n  \"email\": \"test@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"Student\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Wrong Password (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"שירה שקרוב\",\n  \"email\": \"shira@example.com\",\n  \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Access Without Token (Should Fail)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teacher/assignments",
+              "host": ["{{base_url}}"],
+              "path": ["teacher", "assignments"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
